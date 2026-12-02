@@ -1,0 +1,49 @@
+erDiagram
+    DEPARTMENT ||--|{ EMPLOYEE : belongs_to
+    EMPLOYEE ||--o{ ATTENDANCE : logs
+    EMPLOYEE ||--o{ LEAVE_REQUEST : applies
+    EMPLOYEE ||--o{ SALARY : has_revision
+    EMPLOYEE ||--o{ PAYROLL : receives
+    SALARY ||--o{ PAYROLL : basis_for
+
+    DEPARTMENT {
+        int DeptID PK
+        string DeptName UK
+    }
+    EMPLOYEE {
+        int EmployeeID PK
+        string Name
+        int DeptID FK
+        date DateOfJoining
+        string Email UK
+    }
+    ATTENDANCE {
+        int AttendanceID PK
+        int EmployeeID FK
+        date AttendanceDate
+        time CheckIn
+        time CheckOut
+    }
+    LEAVE_REQUEST {
+        int LeaveID PK
+        int EmployeeID FK
+        date FromDate
+        date ToDate
+        string Status
+    }
+    SALARY {
+        int SalaryID PK
+        int EmployeeID FK
+        decimal BasicPay
+        decimal Allowances
+        date EffectiveFrom
+    }
+    PAYROLL {
+        int PayrollID PK
+        int EmployeeID FK
+        int SalaryID FK
+        string PayPeriod
+        decimal GrossPay
+        decimal TaxDeduction
+        decimal NetPay
+    }

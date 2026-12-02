@@ -1,0 +1,6 @@
+erDiagram
+    LIBRARY ||--|{ STAFF : employs
+    STAFF ||--|{ MEMBER : supervises
+    MEMBER ||--o{ LOAN : borrows
+    BOOK ||--o{ LOAN : issued_in
+    MEMBER }o--o{ BOOK : reserves

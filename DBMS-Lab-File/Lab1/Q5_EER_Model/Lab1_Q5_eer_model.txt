@@ -1,0 +1,8 @@
+-- Lab 1 Q5: Enhanced ER (EER) Model
+Superclass: STAFF (StaffID [PK], Name, Role) {disjoint, total}
+  ├── Subclass: LIBRARIAN ISA STAFF (ShelfSection, ShiftTiming)
+  └── Subclass: ADMIN ISA STAFF (AccessLevel, ApprovalLimit)
+
+Aggregation: APPROVAL = (STAFF --[APPROVES]--> RESERVATION)
+Entity: AUDIT_LOG (LogID [PK], Timestamp, Outcome)
+Relationship: APPROVAL (1) --[RECORDS]--> (N) AUDIT_LOG

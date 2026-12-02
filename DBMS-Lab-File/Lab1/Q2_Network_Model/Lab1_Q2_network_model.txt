@@ -1,0 +1,14 @@
+-- Lab 1 Q2: Network (CODASYL) Model - Owner-Member Sets
+RECORD LIBRARY (LibraryID, Name, Address);
+RECORD STAFF (StaffID, Name, Role);
+SET LIBRARY_STAFF OWNER LIBRARY MEMBER STAFF;
+
+RECORD MEMBER (MemberID, Name, ContactNo);
+SET STAFF_MEMBER OWNER STAFF MEMBER MEMBER;
+
+RECORD BOOK (BookID, Title, Author);
+RECORD RESERVATION (ResID, ResDate);
+
+SET MEMBER_RESERVATION OWNER MEMBER MEMBER RESERVATION;
+SET BOOK_RESERVATION OWNER BOOK MEMBER RESERVATION;
+-- Resolution: RESERVATION participates as MEMBER in two sets simultaneously, resolving the M:N relationship without duplication.

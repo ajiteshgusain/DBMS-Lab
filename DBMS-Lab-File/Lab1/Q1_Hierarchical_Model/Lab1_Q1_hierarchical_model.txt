@@ -1,0 +1,10 @@
+-- Lab 1 Q1: Hierarchical (Tree) Model - Library Management System
+-- Hierarchy: LIBRARY -> STAFF -> MEMBER -> LOAN / RESERVATION
+LIBRARY (LibraryID, Name, Address)
+ └── STAFF (StaffID, Name, Role, LibraryID)
+      └── MEMBER (MemberID, Name, ContactNo, StaffID)
+           ├── LOAN (LoanID, BookID, MemberID, IssueDate, DueDate)
+           └── RESERVATION (ResID, BookID, MemberID, ResDate)
+
+-- Limitation: Tree permits only ONE parent per child occurrence. If Book B1 is reserved by Member M1 and M2,
+-- RESERVATION must be duplicated under both M1 and M2 subtrees, causing redundancy.
