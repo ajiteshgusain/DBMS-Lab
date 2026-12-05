@@ -205,3 +205,4 @@ Sequential Dependencies: Within Labs 2, 3, and 4, Question 1 (Q1) establishes th
 File Naming: All scripts and diagrams follow the LabN_QM_description naming convention (e.g., Lab2_Q3_group_by_queries.sql).
 
 Security: Database passwords, connection strings, and Atlas URIs are excluded from version control via .gitignore.
+------------------------------------------------------------------------------------------------------------------
